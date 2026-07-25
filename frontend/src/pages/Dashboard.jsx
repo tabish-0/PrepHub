@@ -1,4 +1,5 @@
 import { useAuth } from "../hooks/useAuth";
+import { Link } from "react-router-dom";
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
@@ -10,6 +11,21 @@ const Dashboard = () => {
           Welcome, {user?.fullName} 👋
         </h1>
         <p className="text-slate-400 text-sm">{user?.email}</p>
+
+        <Link
+          to="/profile"
+          className="block w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition"
+        >
+          Complete Profile
+        </Link>
+
+        <Link
+  to="/resume"
+  className="block w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
+>
+  Upload Resume
+</Link>
+
         <button
           onClick={logout}
           className="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold transition"
