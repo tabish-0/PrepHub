@@ -1,0 +1,159 @@
+java
+python
+javascript
+typescript
+c++
+c#
+c
+go
+golang
+rust
+kotlin
+swift
+php
+ruby
+scala
+react
+react.js
+react native
+next.js
+vue
+vue.js
+angular
+node.js
+express.js
+django
+flask
+spring
+spring boot
+tailwind css
+bootstrap
+material-ui
+mui
+html5
+html
+css3
+css
+redux
+redux toolkit
+context api
+state management
+rest api
+rest apis
+restful
+graphql
+websocket
+socket.io
+webrtc
+jwt
+oauth
+authentication
+authorization
+rate limiting
+microservices
+mvc
+mvc pattern
+mongodb
+mongoose
+postgresql
+mysql
+sql
+nosql
+redis
+prisma
+firebase
+docker
+kubernetes
+ci/cd
+jenkins
+aws
+s3
+ec2
+lambda
+azure
+gcp
+digitalocean
+vercel
+render
+heroku
+nginx
+git
+github
+gitlab
+postman
+curl
+figma
+openai api
+openai
+gpt-4
+gpt-4o
+langchain
+agentkit
+huggingface
+llm
+llms
+machine learning
+deep learning
+nlp
+prompt engineering
+vector database
+pinecone
+chromadb
+embeddings
+rag
+bullmq
+message queue
+kafka
+rabbitmq
+websockets
+webhooks
+pdf-parse
+pdf parsing
+ocr
+document parsing
+data structures
+algorithms
+system design
+agile
+scrum
+tdd
+unit testing
+jest
+mocha
+cypress
+selenium
+webpack
+vite
+babel
+es6
+es6+
+esnext
+json
+xml
+api integration
+third-party integration
+payment gateway
+razorpay
+stripe
+geolocation api
+chart.js
+d3.js
+streamlit
+trpc
+inngest
+e2b sandbox
+vercel deployment
+ssr
+seo
+performance optimization
+caching
+load balancing
+scalability
+security
+data privacy
+encryption
+web sockets
+cross-browser
+responsive design
+ui/ux
+accessibility

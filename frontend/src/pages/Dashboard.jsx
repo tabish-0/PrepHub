@@ -20,10 +20,17 @@ const Dashboard = () => {
         </Link>
 
         <Link
-  to="/resume"
-  className="block w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
+          to="/resume"
+          className="block w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
+        >
+          Upload Resume
+        </Link>
+
+        <Link
+  to="/analyzer"
+  className="block w-full py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold transition"
 >
-  Upload Resume
+  Analyze Resume (ATS Score)
 </Link>
 
         <button
