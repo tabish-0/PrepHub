@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { uploadResumeApi, getMyResumesApi } from "../../api/resumeApi";
+import { notifySuccess, notifyError } from "../../utils/toast";
+import Skeleton from "../common/Skeleton";
 
 const ResumeUpload = () => {
   const [file, setFile] = useState(null);
@@ -28,7 +30,7 @@ const ResumeUpload = () => {
     const selected = e.target.files[0];
     setError("");
     if (selected && selected.type !== "application/pdf") {
-      setError("Only PDF files are allowed.");
+      notifyError("Only PDF files are allowed.");
       setFile(null);
       return;
     }
@@ -48,13 +50,13 @@ const ResumeUpload = () => {
 
     try {
       await uploadResumeApi(file);
-      setSuccess("Resume uploaded successfully!");
+      notifySuccess("Resume uploaded successfully!");
       setFile(null);
       fetchResumes();
     } catch (err) {
       const message =
         err.response?.data?.message || "Upload failed. Please try again.";
-      setError(typeof message === "string" ? message : "Upload failed.");
+      notifyError(typeof message === "string" ? message : "Upload failed.");
     } finally {
       setLoading(false);
     }
@@ -105,7 +107,10 @@ const ResumeUpload = () => {
         </h3>
 
         {fetching ? (
-          <p className="text-slate-500 text-sm">Loading...</p>
+          <div className="space-y-2">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
         ) : resumes.length === 0 ? (
           <p className="text-slate-500 text-sm">No resumes uploaded yet.</p>
         ) : (

@@ -1,17 +1,18 @@
 import { useState } from "react";
 import JDInput from "../components/analyzer/JDInput";
 import ATSScoreCard from "../components/analyzer/ATSScoreCard";
+import Layout from "../components/common/Layout";
 
 const ResumeAnalyzer = () => {
   const [result, setResult] = useState(null);
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl space-y-6 py-8">
+    <Layout>
+      <div className="max-w-2xl mx-auto space-y-6">
         <JDInput onResult={setResult} />
         {result && <ATSScoreCard result={result} />}
       </div>
-    </div>
+    </Layout>
   );
 };
 

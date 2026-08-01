@@ -7,11 +7,15 @@ import ResumeUploadPage from "../pages/ResumeUploadPage";
 import ResumeAnalyzer from "../pages/ResumeAnalyzer";
 import ProtectedRoute from "./ProtectedRoute";
 import MockInterview from "../pages/MockInterview";
+import LandingPage from "../pages/LandingPage";
+import InterviewHistory from "../pages/InterviewHistory";
+import InterviewSessionDetail from "../pages/InterviewSessionDetail";
+import ResumeChat from "../pages/ResumeChat";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route
@@ -54,6 +58,30 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       />
+      <Route
+  path="/interview/history"
+  element={
+    <ProtectedRoute>
+      <InterviewHistory />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/interview/history/:sessionId"
+  element={
+    <ProtectedRoute>
+      <InterviewSessionDetail />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/chat"
+  element={
+    <ProtectedRoute>
+      <ResumeChat />
+    </ProtectedRoute>
+  }
+/>
     </Routes>
   );
 };

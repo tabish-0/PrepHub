@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { saveProfileApi, getMyProfileApi } from "../../api/profileApi";
+import { notifySuccess, notifyError } from "../../utils/toast";
+import Skeleton from "../common/Skeleton";
 
 const ProfileForm = () => {
   const [formData, setFormData] = useState({
@@ -47,12 +49,12 @@ const ProfileForm = () => {
 
     try {
       await saveProfileApi(formData);
-      setSuccess("Profile saved successfully!");
-      setTimeout(() => navigate("/dashboard"), 1000);
+      notifySuccess("Profile saved successfully!");
+      setTimeout(() => navigate("/dashboard"), 800);
     } catch (err) {
       const message =
         err.response?.data?.message || "Failed to save profile. Try again.";
-      setError(typeof message === "string" ? message : "Failed to save profile.");
+      notifyError(typeof message === "string" ? message : "Failed to save profile.");
     } finally {
       setLoading(false);
     }
@@ -60,8 +62,13 @@ const ProfileForm = () => {
 
   if (fetching) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <p className="text-slate-400">Loading profile...</p>
+      <div className="w-full max-w-lg bg-slate-800 rounded-2xl shadow-xl p-8 space-y-5">
+        <Skeleton className="h-8 w-2/3 mx-auto" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-20 w-full" />
+        <Skeleton className="h-10 w-full" />
       </div>
     );
   }

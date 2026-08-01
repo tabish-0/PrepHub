@@ -30,24 +30,49 @@ public class AiInterviewService {
      * Asks Gemini to generate 5 interview questions for a given target role.
      * Returns a plain list of question strings.
      */
-    public List<String> generateQuestions(String targetRole) {
-        String prompt = """
-                You are an experienced technical interviewer.
-                Generate exactly 5 interview questions for a candidate applying for the role: "%s".
+    public List<String> generateQuestions(String targetRole, String resumeText, List<String> previousQuestions) {
 
-                Rules:
-                - Mix of technical and behavioral questions relevant to this role.
-                - Keep each question concise (1-2 sentences).
-                - Return ONLY a valid JSON array of 5 strings, nothing else.
-                - Do not include numbering, markdown, or any extra text.
+    String resumeSection = (resumeText != null && !resumeText.isBlank())
+            ? """
 
-                Example format:
-                ["Question 1 text", "Question 2 text", "Question 3 text", "Question 4 text", "Question 5 text"]
-                """.formatted(targetRole);
+              Candidate's resume content (use this to ask specific, personalized questions about their real projects, experience, and technologies used):
+              ---
+              %s
+              ---
+              """.formatted(resumeText)
+            : "";
 
-        String rawResponse = callGemini(prompt);
-        return parseQuestionArray(rawResponse);
-    }
+    String avoidSection = (previousQuestions != null && !previousQuestions.isEmpty())
+            ? """
+
+              The candidate has already been asked these questions before. Do NOT repeat any of them,
+              and do NOT ask close rephrasings of them. Generate genuinely new questions:
+              ---
+              %s
+              ---
+              """.formatted(String.join("\n", previousQuestions))
+            : "";
+
+    String prompt = """
+            You are an experienced technical interviewer.
+            Generate exactly 5 interview questions for a candidate applying for the role: "%s".
+            %s
+            %s
+            Rules:
+            - If resume content is provided above, base most questions on the candidate's actual
+              projects, experience, and listed technologies rather than generic role questions.
+            - Mix of technical and behavioral questions relevant to this role.
+            - Keep each question concise (1-2 sentences).
+            - Return ONLY a valid JSON array of 5 strings, nothing else.
+            - Do not include numbering, markdown, or any extra text.
+
+            Example format:
+            ["Question 1 text", "Question 2 text", "Question 3 text", "Question 4 text", "Question 5 text"]
+            """.formatted(targetRole, resumeSection, avoidSection);
+
+    String rawResponse = callGemini(prompt);
+    return parseQuestionArray(rawResponse);
+}
 
     /**
      * Asks Gemini to evaluate a candidate's answer and give constructive feedback.

@@ -1,10 +1,13 @@
 import ProfileForm from "../components/profile/ProfileForm";
+import Layout from "../components/common/Layout";
 
 const ProfileSetup = () => {
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <ProfileForm />
-    </div>
+    <Layout>
+      <div className="max-w-lg mx-auto">
+        <ProfileForm />
+      </div>
+    </Layout>
   );
 };
 

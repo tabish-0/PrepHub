@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { notifySuccess, notifyError } from "../../utils/toast";
 
 const LoginForm = () => {
   const [formData, setFormData] = useState({
@@ -24,13 +25,12 @@ const LoginForm = () => {
 
     try {
       await login(formData);
+      notifySuccess("Welcome back!");
       navigate("/dashboard");
     } catch (err) {
       const message =
-        err.response?.data?.message ||
-        err.response?.data ||
-        "Invalid email or password.";
-      setError(typeof message === "string" ? message : "Invalid email or password.");
+        err.response?.data?.message || "Invalid email or password.";
+      notifyError(typeof message === "string" ? message : "Invalid email or password.");
     } finally {
       setLoading(false);
     }

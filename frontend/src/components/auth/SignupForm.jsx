@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { notifySuccess, notifyError } from "../../utils/toast";
 
 const SignupForm = () => {
   const [formData, setFormData] = useState({
@@ -25,13 +26,14 @@ const SignupForm = () => {
 
     try {
       await signup(formData);
+      notifySuccess("Account created! Welcome to PrepHub.");
       navigate("/dashboard");
     } catch (err) {
       const message =
         err.response?.data?.message ||
         err.response?.data ||
         "Signup failed. Please try again.";
-      setError(typeof message === "string" ? message : "Signup failed. Please try again.");
+      notifyError(typeof message === "string" ? message : "Signup failed. Please try again.");
     } finally {
       setLoading(false);
     }

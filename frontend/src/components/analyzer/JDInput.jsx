@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { getMyResumesApi } from "../../api/resumeApi";
 import { analyzeResumeApi } from "../../api/analyzerApi";
+import { notifyError } from "../../utils/toast";
+import Skeleton from "../common/Skeleton";
 
 const JDInput = ({ onResult }) => {
   const [resumes, setResumes] = useState([]);
@@ -32,11 +34,11 @@ const JDInput = ({ onResult }) => {
     setError("");
 
     if (!selectedResumeId) {
-      setError("Please select a resume first.");
+      notifyError("Please select a resume first.");
       return;
     }
     if (!jobDescription.trim()) {
-      setError("Please paste a job description.");
+      notifyError("Please paste a job description.");
       return;
     }
 
@@ -50,7 +52,7 @@ const JDInput = ({ onResult }) => {
     } catch (err) {
       const message =
         err.response?.data?.message || "Failed to analyze resume.";
-      setError(typeof message === "string" ? message : "Failed to analyze resume.");
+      notifyError(typeof message === "string" ? message : "Failed to analyze resume.");
     } finally {
       setLoading(false);
     }
@@ -58,8 +60,11 @@ const JDInput = ({ onResult }) => {
 
   if (fetching) {
     return (
-      <div className="w-full bg-slate-800 rounded-2xl shadow-xl p-8">
-        <p className="text-slate-400 text-sm text-center">Loading resumes...</p>
+      <div className="w-full bg-slate-800 rounded-2xl shadow-xl p-8 space-y-5">
+        <Skeleton className="h-8 w-1/2 mx-auto" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-40 w-full" />
+        <Skeleton className="h-10 w-full" />
       </div>
     );
   }

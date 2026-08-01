@@ -1,10 +1,13 @@
 import ResumeUpload from "../components/resume/ResumeUpload";
+import Layout from "../components/common/Layout";
 
 const ResumeUploadPage = () => {
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <ResumeUpload />
-    </div>
+    <Layout>
+      <div className="max-w-lg mx-auto">
+        <ResumeUpload />
+      </div>
+    </Layout>
   );
 };
 
