@@ -6,6 +6,7 @@ import ProfileSetup from "../pages/ProfileSetup";
 import ResumeUploadPage from "../pages/ResumeUploadPage";
 import ResumeAnalyzer from "../pages/ResumeAnalyzer";
 import ProtectedRoute from "./ProtectedRoute";
+import MockInterview from "../pages/MockInterview";
 
 const AppRoutes = () => {
   return (
@@ -42,6 +43,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <ResumeAnalyzer />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/interview"
+        element={
+          <ProtectedRoute>
+            <MockInterview />
           </ProtectedRoute>
         }
       />

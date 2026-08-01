@@ -27,11 +27,18 @@ const Dashboard = () => {
         </Link>
 
         <Link
-  to="/analyzer"
-  className="block w-full py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold transition"
->
-  Analyze Resume (ATS Score)
-</Link>
+          to="/analyzer"
+          className="block w-full py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold transition"
+        >
+          Analyze Resume (ATS Score)
+        </Link>
+
+        <Link
+          to="/interview"
+          className="block w-full py-2.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-semibold transition"
+        >
+          AI Mock Interview
+        </Link>
 
         <button
           onClick={logout}
