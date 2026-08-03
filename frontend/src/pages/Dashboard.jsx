@@ -35,6 +35,7 @@ const Dashboard = () => {
     { to: "/analyzer", label: "Analyze Resume (ATS Score)", color: "bg-purple-600 hover:bg-purple-500" },
     { to: "/interview", label: "AI Mock Interview", color: "bg-pink-600 hover:bg-pink-500" },
     { to: "/chat", label: "Ask AI About My Resume", color: "bg-teal-600 hover:bg-teal-500" },
+    { to: "/review", label: "AI Score Breakdown", color: "bg-cyan-600 hover:bg-cyan-500" },
   ];
 
   return (

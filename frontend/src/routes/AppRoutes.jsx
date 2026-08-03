@@ -11,6 +11,7 @@ import LandingPage from "../pages/LandingPage";
 import InterviewHistory from "../pages/InterviewHistory";
 import InterviewSessionDetail from "../pages/InterviewSessionDetail";
 import ResumeChat from "../pages/ResumeChat";
+import ResumeReview from "../pages/ResumeReview";
 
 const AppRoutes = () => {
   return (
@@ -59,29 +60,37 @@ const AppRoutes = () => {
         }
       />
       <Route
-  path="/interview/history"
-  element={
-    <ProtectedRoute>
-      <InterviewHistory />
-    </ProtectedRoute>
-  }
-/>
-<Route
-  path="/interview/history/:sessionId"
-  element={
-    <ProtectedRoute>
-      <InterviewSessionDetail />
-    </ProtectedRoute>
-  }
-/>
-<Route
-  path="/chat"
-  element={
-    <ProtectedRoute>
-      <ResumeChat />
-    </ProtectedRoute>
-  }
-/>
+        path="/interview/history"
+        element={
+          <ProtectedRoute>
+            <InterviewHistory />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/interview/history/:sessionId"
+        element={
+          <ProtectedRoute>
+            <InterviewSessionDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chat"
+        element={
+          <ProtectedRoute>
+            <ResumeChat />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/review"
+        element={
+          <ProtectedRoute>
+            <ResumeReview />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 };
