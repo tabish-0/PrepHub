@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Layout from "../components/common/Layout";
 import Skeleton from "../components/common/Skeleton";
+import AnalyticsSection from "../components/dashboard/AnalyticsSection";
 import { getMyProfileApi } from "../api/profileApi";
 import { getMyResumesApi } from "../api/resumeApi";
 
@@ -29,23 +30,17 @@ const Dashboard = () => {
     checkStatus();
   }, []);
 
-  const links = [
-    { to: "/profile", label: "Complete Profile", color: "bg-indigo-600 hover:bg-indigo-500" },
-    { to: "/resume", label: "Upload Resume", color: "bg-emerald-600 hover:bg-emerald-500" },
-    { to: "/analyzer", label: "Analyze Resume (ATS Score)", color: "bg-purple-600 hover:bg-purple-500" },
-    { to: "/interview", label: "AI Mock Interview", color: "bg-pink-600 hover:bg-pink-500" },
-    { to: "/chat", label: "Ask AI About My Resume", color: "bg-teal-600 hover:bg-teal-500" },
-    { to: "/review", label: "AI Score Breakdown", color: "bg-cyan-600 hover:bg-cyan-500" },
-  ];
-
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="max-w-5xl mx-auto space-y-6">
         <div>
+          <p className="font-mono text-cyan-400 text-xs mb-1">
+            // dashboard
+          </p>
           <h1 className="text-2xl font-bold text-white">
-            Welcome, {user?.fullName} 👋
+            Welcome back, {user?.fullName?.split(" ")[0]} 👋
           </h1>
-          <p className="text-slate-400 text-sm mt-1">{user?.email}</p>
+          <p className="text-slate-500 text-sm mt-1">{user?.email}</p>
         </div>
 
         {checking ? (
@@ -86,17 +81,7 @@ const Dashboard = () => {
           </div>
         ) : null}
 
-        <div className="grid sm:grid-cols-2 gap-4">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`block text-center py-4 rounded-xl text-white font-semibold transition ${link.color}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
+        <AnalyticsSection />
       </div>
     </Layout>
   );

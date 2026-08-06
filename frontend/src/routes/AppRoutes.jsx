@@ -12,6 +12,8 @@ import InterviewHistory from "../pages/InterviewHistory";
 import InterviewSessionDetail from "../pages/InterviewSessionDetail";
 import ResumeChat from "../pages/ResumeChat";
 import ResumeReview from "../pages/ResumeReview";
+import ResumeImprove from "../pages/ResumeImprove";
+import ResumeBuilder from "../pages/ResumeBuilder";
 
 const AppRoutes = () => {
   return (
@@ -88,6 +90,22 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <ResumeReview />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/improve"
+        element={
+          <ProtectedRoute>
+            <ResumeImprove />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/builder"
+        element={
+          <ProtectedRoute>
+            <ResumeBuilder />
           </ProtectedRoute>
         }
       />

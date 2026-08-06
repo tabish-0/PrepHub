@@ -1,5 +1,8 @@
 package com.placementhub.backend.service;
-
+import com.placementhub.backend.entity.ResumeReview;
+import com.placementhub.backend.entity.User;
+import com.placementhub.backend.repository.ResumeReviewRepository;
+import com.placementhub.backend.repository.UserRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.placementhub.backend.dto.request.RubricScoreRequest;
@@ -22,6 +25,8 @@ public class ResumeReviewService {
 
     private final ResumeRepository resumeRepository;
     private final PdfParserService pdfParserService;
+    private final ResumeReviewRepository resumeReviewRepository;
+private final UserRepository userRepository;
     private final WebClient webClient;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -46,7 +51,31 @@ public class ResumeReviewService {
         String prompt = buildPrompt(resumeText, request.getJobDescription());
         String rawResponse = callGemini(prompt);
 
-        return parseRubricResponse(rawResponse);
+        RubricScoreResponse result = parseRubricResponse(rawResponse);
+
+        saveReviewRecord(email, resume, result);
+
+        return result;
+    }
+
+    private void saveReviewRecord(String email, Resume resume, RubricScoreResponse result) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        ResumeReview review = ResumeReview.builder()
+                .user(user)
+                .resume(resume)
+                .skillsScore(result.getSkills().getScore())
+                .projectsScore(result.getProjects().getScore())
+                .experienceScore(result.getExperience().getScore())
+                .formattingScore(result.getFormatting().getScore())
+                .educationScore(result.getEducation().getScore())
+                .grammarScore(result.getGrammar().getScore())
+                .totalScore(result.getTotalScore())
+                .missingSkillsJson(String.join(",", result.getMissingSkills()))
+                .build();
+
+        resumeReviewRepository.save(review);
     }
 
     private String buildPrompt(String resumeText, String jobDescription) {

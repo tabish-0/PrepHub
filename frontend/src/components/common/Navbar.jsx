@@ -5,8 +5,10 @@ import { useState, useEffect } from "react";
 const navLinks = [
   { to: "/dashboard", label: "Dashboard" },
   { to: "/resume", label: "Resume" },
+  { to: "/builder", label: "Builder" },
   { to: "/analyzer", label: "Analyzer" },
   { to: "/review", label: "AI Review" },
+  { to: "/improve", label: "Improve" },
   { to: "/interview", label: "Interview" },
   { to: "/interview/history", label: "History" },
   { to: "/chat", label: "Chat" },
