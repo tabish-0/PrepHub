@@ -1,128 +1,162 @@
+import { useRef, useState } from "react";
+import html2pdf from "html2pdf.js";
+
 const ResumePreview = ({ resume }) => {
-  const handlePrint = () => window.print();
+  const previewRef = useRef(null);
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownload = () => {
+    setDownloading(true);
+    const element = previewRef.current;
+
+    const opt = {
+      margin: 0,
+      filename: `${resume.fullName?.replace(/\s+/g, "_") || "resume"}.pdf`,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+    };
+
+    html2pdf()
+      .set(opt)
+      .from(element)
+      .save()
+      .finally(() => setDownloading(false));
+  };
 
   return (
     <div>
-      <div className="flex justify-end mb-4 print:hidden">
+      <div className="flex justify-end mb-4">
         <button
-          onClick={handlePrint}
-          className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition"
+          onClick={handleDownload}
+          disabled={downloading}
+          className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition disabled:opacity-50"
         >
-          Print / Save as PDF
+          {downloading ? "Preparing PDF..." : "⬇ Download as PDF"}
         </button>
       </div>
 
-      <div
-        id="resume-preview"
-        className="bg-white text-slate-900 rounded-2xl shadow-2xl p-10 max-w-[800px] mx-auto print:shadow-none print:rounded-none print:p-0 print:max-w-full"
-      >
-        <div className="text-center border-b border-slate-300 pb-4 mb-5">
-          <h1 className="text-2xl font-bold tracking-tight">{resume.fullName}</h1>
-          <p className="text-slate-600 text-sm mt-1">{resume.targetRole}</p>
-          {resume.contactLine && (
-            <p className="text-slate-500 text-xs mt-1">{resume.contactLine}</p>
+      <div className="overflow-x-auto">
+        <div
+          ref={previewRef}
+          className="bg-white text-slate-900 shadow-2xl mx-auto"
+          style={{ width: "8.5in", minHeight: "11in", padding: "0.6in" }}
+        >
+          <div className="text-center pb-3 mb-4 border-b-2 border-slate-800">
+            <h1 className="text-[22px] font-bold tracking-tight leading-tight">
+              {resume.fullName}
+            </h1>
+            <p className="text-slate-600 text-[13px] mt-0.5">
+              {resume.targetRole}
+            </p>
+            {resume.contactLine && (
+              <p className="text-slate-500 text-[11px] mt-1">
+                {resume.contactLine}
+              </p>
+            )}
+          </div>
+
+          {resume.summary && (
+            <Section title="Summary">
+              <p className="text-[12px] text-slate-800 leading-snug">
+                {resume.summary}
+              </p>
+            </Section>
+          )}
+
+          {resume.experience?.length > 0 && (
+            <Section title="Experience">
+              <div className="space-y-2.5">
+                {resume.experience.map((e, i) => (
+                  <div key={i} style={{ breakInside: "avoid" }}>
+                    <div className="flex justify-between items-baseline">
+                      <p className="text-[12.5px] font-bold text-slate-900">
+                        {e.role}
+                        {e.company && ` — ${e.company}`}
+                      </p>
+                      {e.duration && (
+                        <p className="text-[11px] text-slate-500 shrink-0 ml-2">
+                          {e.duration}
+                        </p>
+                      )}
+                    </div>
+                    <ul className="mt-0.5 space-y-0.5">
+                      {e.bullets.map((b, j) => (
+                        <li key={j} className="text-[11.5px] text-slate-800 leading-snug flex gap-1.5">
+                          <span className="text-slate-400 mt-0.5">•</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          {resume.projects?.length > 0 && (
+            <Section title="Projects">
+              <div className="space-y-2.5">
+                {resume.projects.map((p, i) => (
+                  <div key={i} style={{ breakInside: "avoid" }}>
+                    <p className="text-[12.5px] font-bold text-slate-900">
+                      {p.name}
+                    </p>
+                    <ul className="mt-0.5 space-y-0.5">
+                      {p.bullets.map((b, j) => (
+                        <li key={j} className="text-[11.5px] text-slate-800 leading-snug flex gap-1.5">
+                          <span className="text-slate-400 mt-0.5">•</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          {resume.skillsFormatted && (
+            <Section title="Technical Skills">
+              <p className="text-[11.5px] text-slate-800 leading-snug">
+                {resume.skillsFormatted}
+              </p>
+            </Section>
+          )}
+
+          {resume.achievements?.length > 0 && (
+            <Section title="Achievements">
+              <ul className="space-y-0.5">
+                {resume.achievements.map((a, i) => (
+                  <li key={i} className="text-[11.5px] text-slate-800 leading-snug flex gap-1.5">
+                    <span className="text-slate-400 mt-0.5">•</span>
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+
+          {resume.educationFormatted && (
+            <Section title="Education" last>
+              <p className="text-[11.5px] text-slate-800 whitespace-pre-line leading-snug">
+                {resume.educationFormatted}
+              </p>
+            </Section>
           )}
         </div>
-
-        {resume.summary && (
-          <section className="mb-5">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Summary
-            </h2>
-            <p className="text-sm text-slate-800 leading-relaxed">
-              {resume.summary}
-            </p>
-          </section>
-        )}
-
-        {resume.skillsFormatted && (
-          <section className="mb-5">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Skills
-            </h2>
-            <p className="text-sm text-slate-800">{resume.skillsFormatted}</p>
-          </section>
-        )}
-
-        {resume.experience?.length > 0 && (
-          <section className="mb-5">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Experience
-            </h2>
-            <div className="space-y-3">
-              {resume.experience.map((e, i) => (
-                <div key={i}>
-                  <div className="flex justify-between items-baseline">
-                    <p className="text-sm font-semibold text-slate-900">
-                      {e.role} {e.company && `— ${e.company}`}
-                    </p>
-                    {e.duration && (
-                      <p className="text-xs text-slate-500">{e.duration}</p>
-                    )}
-                  </div>
-                  <ul className="list-disc list-inside mt-1 space-y-0.5">
-                    {e.bullets.map((b, j) => (
-                      <li key={j} className="text-sm text-slate-800">
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {resume.projects?.length > 0 && (
-          <section className="mb-5">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Projects
-            </h2>
-            <div className="space-y-3">
-              {resume.projects.map((p, i) => (
-                <div key={i}>
-                  <p className="text-sm font-semibold text-slate-900">{p.name}</p>
-                  <ul className="list-disc list-inside mt-1 space-y-0.5">
-                    {p.bullets.map((b, j) => (
-                      <li key={j} className="text-sm text-slate-800">
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {resume.educationFormatted && (
-          <section className="mb-5">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Education
-            </h2>
-            <p className="text-sm text-slate-800 whitespace-pre-line">
-              {resume.educationFormatted}
-            </p>
-          </section>
-        )}
-
-        {resume.achievements?.length > 0 && (
-          <section>
-            <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1 mb-2">
-              Achievements
-            </h2>
-            <ul className="list-disc list-inside space-y-0.5">
-              {resume.achievements.map((a, i) => (
-                <li key={i} className="text-sm text-slate-800">
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
     </div>
   );
 };
+
+const Section = ({ title, children, last }) => (
+  <div className={last ? "" : "mb-4"} style={{ breakInside: "avoid" }}>
+    <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1.5">
+      {title}
+    </h2>
+    {children}
+  </div>
+);
 
 export default ResumePreview;
